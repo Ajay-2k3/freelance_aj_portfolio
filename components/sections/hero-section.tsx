@@ -4,6 +4,7 @@ import { ArchitectureDiagram } from "@/components/architecture/architecture-diag
 import { heroArchitecture } from "@/data/architecture";
 import { Reveal } from "@/components/animation/reveal";
 import { Magnetic } from "@/components/animation/magnetic";
+import { AnimatedText } from "@/components/animation/animated-text";
 export function HeroSection() {
   return (
     <>
@@ -15,16 +16,20 @@ export function HeroSection() {
               Chennai
             </p>
           </Reveal>
-          <Reveal delay={0.06}>
-            <h1 id="hero-title">
-              I build digital
-              <br />
-              <span className="accent-text">systems</span> that
-              <br />
-              move businesses
-              <br className="desktop-break" /> forward.
-            </h1>
-          </Reveal>
+          <h1 id="hero-title">
+            <AnimatedText text="I build digital" />
+            <br />
+            <AnimatedText
+              text="systems"
+              className="accent-text"
+              delay={0.12}
+            />{" "}
+            <AnimatedText text="that" delay={0.18} />
+            <br />
+            <AnimatedText text="move businesses" delay={0.24} />
+            <br className="desktop-break" />{" "}
+            <AnimatedText text="forward." delay={0.36} />
+          </h1>
           <Reveal delay={0.12}>
             <p className="hero-description">
               Websites, applications, and automation.

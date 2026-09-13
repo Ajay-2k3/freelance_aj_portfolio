@@ -1,4 +1,5 @@
 "use client";
+import { AnimatedText } from "@/components/animation/animated-text";
 import { useRef } from "react";
 import { m, useReducedMotion, useScroll } from "framer-motion";
 import { processSteps } from "@/data/process";
@@ -14,11 +15,15 @@ export function ProcessSection() {
       <div className="shell">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">04 / A clear way forward</p>
+            <p className="eyebrow">05 / A clear way forward</p>
             <h2>
-              From idea
+              <AnimatedText text="From idea" />
               <br />
-              <span className="muted">to shipped product.</span>
+              <AnimatedText
+                text="to shipped product."
+                className="muted"
+                delay={0.12}
+              />
             </h2>
           </div>
           <p>
@@ -29,6 +34,9 @@ export function ProcessSection() {
         <div className="process-timeline">
           <div className="timeline-line" aria-hidden="true">
             <m.div style={{ scaleX: reduced ? 1 : scrollYProgress }} />
+          </div>
+          <div className="timeline-line-mobile" aria-hidden="true">
+            <m.div style={{ scaleY: reduced ? 1 : scrollYProgress }} />
           </div>
           <ol>
             {processSteps.map((step, index) => (

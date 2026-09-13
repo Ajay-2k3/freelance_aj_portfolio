@@ -1,3 +1,4 @@
+import { workFilters } from "@/data/work";
 import { ProjectExplorer } from "@/components/projects/project-explorer";
 import { ContactCTA } from "@/components/sections/contact-cta";
 import { PageIntro } from "@/components/ui/page-intro";
@@ -8,7 +9,15 @@ export const metadata = pageMetadata(
   "Explore Ajay’s concept studies across websites, operations platforms, automation, and data products. Proposed architecture is clearly distinguished from verified results.",
   "/work",
 );
-export default function WorkPage() {
+export default async function WorkPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ category?: string }>;
+}) {
+  const { category } = await searchParams;
+  const initialFilter = workFilters.some((item) => item.id === category)
+    ? category!
+    : "all";
   return (
     <>
       <PageIntro
@@ -20,11 +29,15 @@ export default function WorkPage() {
       />
       <section className="work-content shell" aria-label="Project explorer">
         <p className="disclosure">
-          These are concept studies based on the project brief. They demonstrate
-          proposed approaches; client engagements, deployments, and results are
-          not claimed.
+          Business website demos show independent builds. System concept studies
+          describe proposed architecture. Neither category represents paid
+          client work or measured business results.
         </p>
-        <ProjectExplorer projects={projects} />
+        <ProjectExplorer
+          key={initialFilter}
+          projects={projects}
+          initialFilter={initialFilter}
+        />
       </section>
       <ContactCTA />
     </>

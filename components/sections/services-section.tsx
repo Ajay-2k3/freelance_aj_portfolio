@@ -1,3 +1,5 @@
+import { businessDemos } from "@/data/business-demos";
+import { AnimatedText } from "@/components/animation/animated-text";
 import Link from "next/link";
 import { ArrowUpRight, Braces, Globe, Sparkles, Workflow } from "lucide-react";
 import { services } from "@/data/services";
@@ -10,9 +12,13 @@ export function ServicesSection() {
         <div>
           <p className="eyebrow">01 / What I can build for your business</p>
           <h2>
-            What can we
+            <AnimatedText text="What can we" />
             <br />
-            <span className="muted">build together?</span>
+            <AnimatedText
+              text="build together?"
+              className="muted"
+              delay={0.12}
+            />
           </h2>
         </div>
         <p>
@@ -35,6 +41,20 @@ export function ServicesSection() {
                   <Link href={`/services#${service.id}`}>{service.title}</Link>
                 </h3>
                 <p>{service.description}</p>
+                {service.id === "websites" && (
+                  <div className="service-demo-examples">
+                    <span className="eyebrow">See examples</span>
+                    {businessDemos.map((demo) => (
+                      <Link
+                        className="text-link"
+                        key={demo.slug}
+                        href={`/work/${demo.slug}`}
+                      >
+                        {demo.shortTitle} <ArrowUpRight size={14} />
+                      </Link>
+                    ))}
+                  </div>
+                )}
                 <Link className="text-link" href={`/services#${service.id}`}>
                   Explore solution <ArrowUpRight size={16} />
                 </Link>

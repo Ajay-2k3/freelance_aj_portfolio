@@ -41,9 +41,9 @@ Headless Chromium screenshots were inspected for the desktop and mobile homepage
 
 This is browser-based automated and screenshot evidence. Physical devices, Safari, Firefox, screen-reader interaction, and a real user's end-to-end mail application were not tested. Automated axe results do not establish complete WCAG conformance.
 
-## Lighthouse 13.4.1
+## Lighthouse 13.4.1 (before the typography and scroll update)
 
-Successful audits used the same production build, a separate test browser profile, and Lighthouse's mobile and desktop presets. Both reports have no runtime errors or run warnings.
+These historical audits predate the typography and scroll update; Lighthouse has not been rerun for that update. Successful audits used the original production build, a separate test browser profile, and Lighthouse's mobile and desktop presets. Both reports have no runtime errors or run warnings.
 
 | Metric                   | Mobile | Desktop |
 | ------------------------ | -----: | ------: |
@@ -71,3 +71,41 @@ The reproducible audit script is `scripts/audit-performance.mjs`. It accepts `TE
 - No resume, booking URL, testimonials, client logos, or additional personal facts were invented.
 
 Implementation and local verification are complete. Production publication is not complete.
+
+
+## Typography and scroll update - 2026-09-13
+
+Added staggered word reveals to the hero, shared page intros, home section headings, and contact CTA. Project interface previews move within stationary frames as visitors scroll. The process line fills vertically below 480px and horizontally above 900px; the intermediate tablet grid retains its static layout.
+
+Final production verification:
+
+- `npm.cmd run build`: passed, including TypeScript compilation with the configured fonts.
+- `npm.cmd run lint`, `npm.cmd run typecheck`, and `npm.cmd run format:check`: passed.
+- Ten targeted Playwright checks passed against the final production server: motion at 390px and 1440px, live reduced-motion preference changes, layouts across all eight routes at 390px/768px/1440px, theme behavior, both-theme axe audits, and no-JavaScript homepage content.
+- Motion tests sample text translation until it settles and verify that project translation and process progress change when scrolling.
+- Screenshots inspected: mobile hero and process, desktop project frame and contact CTA. The project frame stays fixed while its interface moves. No page errors were reported by the final screenshot run.
+
+An initial development preview used fallback fonts and blocked development resources. Final evidence uses the production build. The first mobile motion test incorrectly waited for an offscreen diagram; it now scrolls the diagram into view before waiting for hydration. No application fix was needed for that test setup issue.
+
+Lighthouse scores above are historical and were not remeasured for this update. Physical devices and browsers other than Chromium remain untested. No deployment was performed.
+
+
+## Industry website demo showcase - 2026-09-13
+
+Implemented the data-driven dental and gym showcase, alternating browser/phone previews, industry grid, industry selector, category filters, contextual service/enquiry links, and fourteen-section demo case studies. Original system concept routes and their eighteen sections remain intact.
+
+Validation:
+
+- Production build, lint, standalone TypeScript check, and formatting check passed.
+- Twenty-two Playwright tests passed across the portfolio, new demo behavior, and existing motion tests.
+- After the final small change that removed gym-specific fallback wording from the shared case renderer, the production build and all six demo tests passed again.
+- All ten content routes were checked at 390px, 768px, and 1440px without horizontal overflow. Both new routes return 200; missing routes remain 404s.
+- Axe WCAG A/AA scans passed in light and dark themes on the previous audit routes plus both new case studies.
+- Browser tests cover server-rendered website filtering without JavaScript, correct project categories, real preview image responses, mobile keyboard device controls, future-industry enquiry states, industry context in the brief, pause/play, live reduced-motion changes, and clean reduced-motion hydration with functional theme controls.
+- Headless screenshots were visually inspected for the desktop dental panel, mobile dental panel, and original captured dental/gym artwork. Additional captures include the alternating gym panel and mobile case-study intro. Artifacts are in `qa-artifacts/`.
+
+The first iteration exposed a reduced-motion hydration mismatch and a Motion hook that did not update its stored preference. A `useSyncExternalStore` listener fixed the new journey behavior and the shared reading-progress markup. Regression coverage now checks both hydration and live preference changes.
+
+Screenshots are lazy-loaded local images with explicit dimensions and responsive sizes. No new dependency or live-site iframe was added. Lighthouse has not been rerun for this extension; earlier scores remain historical. Physical devices, Firefox, Safari, and screen-reader interaction remain untested.
+
+Public demo URLs are unconfigured, so demo actions open the local case-study preview. The supplied SmileCare GitHub URL is linked. Source-demo limitations and capture provenance are recorded in `docs/CONTENT.md`. No source demo, database, mail provider, or public deployment was modified.

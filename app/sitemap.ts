@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getSiteUrl } from "@/lib/seo";
-import { projects } from "@/data/projects";
+import { workEntries } from "@/data/work";
 export default function sitemap(): MetadataRoute.Sitemap {
   const url = getSiteUrl();
   return url
@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         "/services",
         "/about",
         "/contact",
-        ...projects.map((project) => `/work/${project.slug}`),
+        ...workEntries.map((project) => `/work/${project.slug}`),
       ].map((path) => ({ url: new URL(path, url).href }))
     : [];
 }

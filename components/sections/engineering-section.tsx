@@ -1,3 +1,4 @@
+import { AnimatedText } from "@/components/animation/animated-text";
 import { Plus } from "lucide-react";
 import { skillGroups } from "@/data/skills";
 import { Reveal } from "@/components/animation/reveal";
@@ -6,11 +7,15 @@ export function EngineeringSection() {
     <section className="section shell">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">03 / Beneath the interface</p>
+          <p className="eyebrow">04 / Beneath the interface</p>
           <h2>
-            One system.
+            <AnimatedText text="One system." />
             <br />
-            <span className="muted">Every layer considered.</span>
+            <AnimatedText
+              text="Every layer considered."
+              className="muted"
+              delay={0.12}
+            />
           </h2>
         </div>
         <p>

@@ -1,3 +1,4 @@
+import { AnimatedText } from "@/components/animation/animated-text";
 import Link from "next/link";
 import { ArrowUpRight, Braces } from "lucide-react";
 export const principles = [
@@ -32,11 +33,11 @@ export function AboutSection() {
         </div>
       </div>
       <div className="about-copy">
-        <p className="eyebrow">05 / A little about me</p>
+        <p className="eyebrow">06 / A little about me</p>
         <h2>
-          Engineer behind
+          <AnimatedText text="Engineer behind" />
           <br />
-          <span className="muted">the systems.</span>
+          <AnimatedText text="the systems." className="muted" delay={0.12} />
         </h2>
         <p>
           I’m Ajay, a full-stack developer and product engineer based in

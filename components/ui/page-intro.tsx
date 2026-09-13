@@ -1,3 +1,5 @@
+import { AnimatedText } from "@/components/animation/animated-text";
+
 export function PageIntro({
   number,
   label,
@@ -17,9 +19,9 @@ export function PageIntro({
         <span className="accent-text">/{number}</span> {label}
       </p>
       <h1>
-        {title}
+        <AnimatedText text={title} />
         <br />
-        <span className="muted">{accent}</span>
+        <AnimatedText text={accent} className="muted" delay={0.14} />
       </h1>
       <p className="page-description">{description}</p>
     </section>

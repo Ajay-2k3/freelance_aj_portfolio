@@ -1,3 +1,6 @@
+import { getBusinessDemo } from "@/data/business-demos";
+import { workEntries, getNextWork } from "@/data/work";
+import { DemoCaseStudy } from "@/components/business-demos/demo-case-study";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, ChevronDown } from "lucide-react";
@@ -5,11 +8,11 @@ import { ArchitectureDiagram } from "@/components/architecture/architecture-diag
 import { ProjectVisual } from "@/components/projects/project-visual";
 import { ReadingProgress } from "@/components/projects/reading-progress";
 import { ContactCTA } from "@/components/sections/contact-cta";
-import { getProject, projects } from "@/data/projects";
+import { getProject } from "@/data/projects";
 import { pageMetadata } from "@/lib/seo";
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+  return workEntries.map((project) => ({ slug: project.slug }));
 }
 export async function generateMetadata({
   params,
@@ -17,6 +20,13 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  const demo = getBusinessDemo(slug);
+  if (demo)
+    return pageMetadata(
+      `${demo.title} · Demo Build`,
+      demo.summary,
+      `/work/${slug}`,
+    );
   const project = getProject(slug);
   return project
     ? pageMetadata(
@@ -39,13 +49,15 @@ export default async function ProjectPage({
 }) {
   const { slug } = await params,
     project = getProject(slug);
+  const demo = getBusinessDemo(slug);
+  if (demo) return <DemoCaseStudy demo={demo} />;
   if (!project) notFound();
   const sections = [
     ...project.sections.slice(0, 5),
     { title: "System architecture", body: "" },
     ...project.sections.slice(5),
   ];
-  const next = projects[(projects.indexOf(project) + 1) % projects.length];
+  const next = getNextWork(slug);
   return (
     <>
       <ReadingProgress />

@@ -1,8 +1,9 @@
 "use client";
-import { m, useScroll, useReducedMotion } from "framer-motion";
+import { m, useScroll } from "framer-motion";
+import { useMotionPreference } from "@/components/animation/use-motion-preference";
 export function ReadingProgress() {
   const { scrollYProgress } = useScroll();
-  const reduced = useReducedMotion();
+  const reduced = useMotionPreference();
   return reduced ? null : (
     <m.div
       className="reading-progress"

@@ -4,8 +4,8 @@
 
 Next.js 16.3.5 App Router with React 19 and TypeScript. The installed Next.js guides were read before implementation. The npm registry confirmed 16.3.5 as the latest stable release during this session.
 
-- `/`: hero, services, featured systems, engineering matrix, process, about, principles, conversion.
-- `/work`: capability filtering and an explicit empty state for unverified performance work.
+- `/`: hero, services, industry website demos, industry grid and selector, system concepts, engineering matrix, process, about, principles, conversion.
+- `/work`: All, Business Websites, Web Applications, Automation, and AI Projects filters, with a generic empty state for categories without entries.
 - `/work/[slug]`: generated from typed project data, 18 sections, architecture, next-project navigation, and per-project metadata.
 - `/services`: four service scopes, handoffs, related concepts, contextual contact links, and FAQs.
 - `/about`: buyer-relevant background, working principles, capabilities, and supplied public profiles.
@@ -18,9 +18,11 @@ Content lives in `data/`, interfaces in `types/`, request validation and metadat
 
 `app/globals.css` owns light/dark tokens, typography, shell, hero, navigation, and responsive foundations. `app/components.css` styles the remaining product sections. The palette is graphite/warm white with one blue accent. Geist and Geist Mono are self-hosted by `next/font` after build-time download.
 
-Technical graphics and concept interfaces are code-native SVG/HTML. No external raster assets are needed, so there is no unnecessary image package or remote image request. Native responsive compositions replace bitmap screenshots; `next/image` is not applied to a nonexistent image asset.
+Technical graphics and system concept interfaces remain code-native SVG/HTML. Business website demos use local JPEG captures of their original desktop and phone interfaces. `next/image` serves responsive, lazy-loaded screenshots inside browser and device frames; live demo sites are not embedded as iframes.
 
-Framer Motion uses `LazyMotion`, a shared reduced-motion policy, visibility-aware packet animation, optional packet pausing, subtle pointer parallax, section reveal, and scroll progression. Diagram nodes expose their information on focus and touch as well as hover. Mobile layouts name actual predecessor nodes to preserve branching semantics.
+Framer Motion uses `LazyMotion`, a shared reduced-motion policy, visibility-aware packet animation, optional packet pausing, subtle pointer parallax, section reveal, and scroll progression. Headlines use staggered, once-per-visit word reveals through `AnimatedText`; server HTML retains real text without hidden initial states. `ScrollSurface` moves interface previews by at most 24px inside fixed project frames, and the process track fills horizontally on desktop and vertically on small phones. Native scrolling remains in control. Reduced-motion preferences disable the new text and parallax transforms, including live preference changes. The implementation follows the [Motion scroll guide](https://motion.dev/docs/react-scroll-animations) and [accessibility guide](https://motion.dev/docs/react-accessibility).
+
+Diagram nodes expose their information on focus and touch as well as hover. Mobile layouts name actual predecessor nodes to preserve branching semantics.
 
 The theme bootstrap runs before paint and persists an explicit choice. Storage failures do not break toggling. Native dialog semantics, explicit focus wrapping, Escape handling, and focus restoration support mobile navigation.
 
@@ -41,3 +43,14 @@ Every public page has a unique title, description, Open Graph fields, and a summ
 `NEXT_PUBLIC_SITE_URL` is the trusted canonical origin. Without it, the site is `noindex`, robots disallows crawling, and the sitemap contains no invented domain. Production canonical/sitemap URLs depend on that value being set at build time.
 
 This is a standard Node-capable Next.js deployment. It has not been converted to a Cloudflare Worker or a static export. The available Sites hosting contract accepts Worker/static artifacts, not the native `.next` server build. Changing frameworks or dropping the contact route solely for that host would change the requested architecture.
+
+
+## Industry demo extension
+
+`types/business-demo.ts` and `data/business-demos.ts` define actual demo content separately from hypothetical system concepts. `data/work.ts` combines navigation entries and filter definitions. The existing `/work/[slug]` dispatcher generates both record types; demo pages contain fourteen sections, while the existing system studies keep their eighteen-section structure. Unknown slugs remain 404s.
+
+`/work?category=business-websites` renders the website demo filter on the server, including without JavaScript. Client buttons update the visible category and URL. Business website service examples, industry choices, planned-industry fallbacks, homepage panels, sitemap entries, and next-project links derive from the same records.
+
+Preview controls are native buttons with pressed states; phone previews are the mobile default. Desktop layouts show a browser with an overlapping phone and alternate the content column. Hover effects use small translations and stop under reduced motion. Dental journeys use stepped paths and rectangular icons; fitness journeys use dashed paths and circular nodes. Motion only runs in view and includes pause controls.
+
+`useMotionPreference` uses `useSyncExternalStore` to avoid server/client reduced-motion markup mismatches and react to preference changes. The new journeys and shared reading-progress component use it. This was needed because the installed Motion hook retains its initial preference value.

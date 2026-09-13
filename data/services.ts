@@ -2,7 +2,7 @@ export const services = [
   {
     id: "websites",
     number: "01",
-    title: "Business & lead generation websites",
+    title: "Business Website Development",
     shortTitle: "A website that earns its place.",
     description:
       "Give customers a clear reason to choose you, and a simple way to take the next step.",

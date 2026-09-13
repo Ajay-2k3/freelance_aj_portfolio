@@ -680,7 +680,7 @@ summary::-webkit-details-marker {
 .cta-content h2 {
   font-size: clamp(2.8rem, 5vw, 5rem);
 }
-.cta-content h2 > span {
+.cta-content h2 > .cta-accent {
   color: #a3a7b0;
 }
 .cta-content p {
@@ -2239,5 +2239,50 @@ summary::-webkit-details-marker {
   }
   .reading-progress {
     display: none;
+  }
+}
+
+/* Word masks preserve wrapping and enough space for accents and descenders. */
+.text-word-mask {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+}
+.text-word {
+  display: inline-block;
+}
+.scroll-surface {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+.timeline-line-mobile {
+  display: none;
+}
+@media (max-width: 480px) {
+  .timeline-line-mobile {
+    display: block;
+    position: absolute;
+    top: 26px;
+    bottom: 0;
+    left: 16px;
+    width: 1px;
+    background: var(--border);
+  }
+  .timeline-line-mobile > div {
+    height: 100%;
+    background: var(--accent);
+    transform-origin: top;
+  }
+  .process-timeline li {
+    border-left-color: transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .text-word,
+  .scroll-surface-content {
+    transform: none !important;
   }
 }

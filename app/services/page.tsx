@@ -1,3 +1,4 @@
+import { businessDemos } from "@/data/business-demos";
 import Link from "next/link";
 import { ArrowUpRight, Check, Plus } from "lucide-react";
 import { PageIntro } from "@/components/ui/page-intro";
@@ -54,6 +55,20 @@ export default function ServicesPage() {
               <h3>The handoff</h3>
               <p>{service.deliverables}</p>
               <div className="related-study">
+                {service.id === "websites" && (
+                  <div className="service-demo-examples">
+                    <span className="eyebrow">See examples</span>
+                    {businessDemos.map((demo) => (
+                      <Link
+                        key={demo.slug}
+                        className="text-link"
+                        href={`/work/${demo.slug}`}
+                      >
+                        {demo.shortTitle} <ArrowUpRight size={16} />
+                      </Link>
+                    ))}
+                  </div>
+                )}
                 <span className="eyebrow">Related concept study</span>
                 <Link className="text-link" href={`/work/${service.project}`}>
                   {getProject(service.project)?.shortTitle}{" "}

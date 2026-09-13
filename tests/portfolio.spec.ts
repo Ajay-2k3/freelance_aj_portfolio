@@ -10,6 +10,8 @@ const routes = [
   "/work/clinic-growth-platform",
   "/work/thendral",
   "/work/stock-intelligence",
+  "/work/dental-clinic",
+  "/work/gym-fitness",
 ];
 
 test("every route renders, links resolve, and metadata is specific", async ({
@@ -39,8 +41,15 @@ test("every route renders, links resolve, and metadata is specific", async ({
       ))
       destinations.add(href.split("#")[0]);
     if (route.startsWith("/work/")) {
-      await expect(page.locator(".concept-tag")).toContainText("Concept study");
-      await expect(page.locator(".case-article>section")).toHaveCount(18);
+      const isDemo = ["/work/dental-clinic", "/work/gym-fitness"].includes(
+        route,
+      );
+      await expect(page.locator(".case-heading .concept-tag")).toContainText(
+        isDemo ? "Demo Build" : "Concept study",
+      );
+      await expect(page.locator(".case-article>section")).toHaveCount(
+        isDemo ? 14 : 18,
+      );
     }
   }
   for (const destination of destinations) {
@@ -105,18 +114,23 @@ for (const width of [390, 768, 1440]) {
   });
 }
 
-test("project filters include an honest empty state", async ({ page }) => {
-  await page.goto("/work");
-  await page.getByRole("button", { name: "AI", exact: true }).click();
+test("project categories separate website demos from system concepts", async ({
+  page,
+}) => {
+  await page.goto("/work?category=business-websites");
+  await expect(
+    page.getByRole("button", { name: "Business Websites", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".business-demo")).toHaveCount(2);
+  await expect(page.locator(".project-panel")).toHaveCount(0);
+  await page.getByRole("button", { name: "AI Projects", exact: true }).click();
   await expect(page.locator(".project-panel")).toHaveCount(1);
+  await expect(page.locator(".business-demo")).toHaveCount(0);
   await expect(page.locator(".project-panel h3")).toContainText(
     "Stock Intelligence",
   );
-  await page.getByRole("button", { name: "Performance", exact: true }).click();
-  await expect(
-    page.getByRole("heading", { name: "No studies for this capability." }),
-  ).toBeVisible();
-  await page.getByRole("button", { name: "View all studies" }).click();
+  await page.getByRole("button", { name: "All", exact: true }).click();
+  await expect(page.locator(".business-demo")).toHaveCount(2);
   await expect(page.locator(".project-panel")).toHaveCount(3);
 });
 
@@ -276,6 +290,8 @@ for (const theme of ["light", "dark"] as const) {
       "/about",
       "/contact",
       "/work/clinic-growth-platform",
+      "/work/dental-clinic",
+      "/work/gym-fitness",
     ]) {
       await page.goto(route);
       const results = await new AxeBuilder({ page })

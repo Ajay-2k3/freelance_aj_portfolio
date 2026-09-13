@@ -1,3 +1,4 @@
+import { AnimatedText } from "@/components/animation/animated-text";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { site } from "@/data/site";
@@ -10,9 +11,10 @@ export function ContactCTA() {
       </div>
       <div className="cta-content">
         <h2>
-          Have a problem
+          <AnimatedText text="Have a problem" />
           <br />
-          worth <span>solving?</span>
+          <AnimatedText text="worth" delay={0.12} />{" "}
+          <AnimatedText text="solving?" className="cta-accent" delay={0.18} />
         </h2>
         <div>
           <p>

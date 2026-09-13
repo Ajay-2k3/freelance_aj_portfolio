@@ -1,4 +1,10 @@
-﻿import Link from "next/link";
+import {
+  BusinessDemoShowcase,
+  IndustryGrid,
+} from "@/components/business-demos/showcase";
+import { IndustrySelector } from "@/components/business-demos/industry-selector";
+import { AnimatedText } from "@/components/animation/animated-text";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { HeroSection } from "@/components/sections/hero-section";
 import { ServicesSection } from "@/components/sections/services-section";
@@ -20,13 +26,17 @@ export default function Home() {
     <>
       <HeroSection />
       <ServicesSection />
+      <BusinessDemoShowcase />
+      <IndustryGrid />
+      <IndustrySelector />
       <section className="section featured-section">
         <div className="shell">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">02 / The thinking in practice</p>
+              <p className="eyebrow">03 / The thinking in practice</p>
               <h2>
-                Selected <span className="muted">Systems.</span>
+                <AnimatedText text="Selected" />{" "}
+                <AnimatedText text="Systems." className="muted" delay={0.12} />
               </h2>
             </div>
             <Link className="text-link" href="/work">

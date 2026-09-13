@@ -1,4 +1,5 @@
 ﻿"use client";
+import { businessDemos, plannedIndustries } from "@/data/business-demos";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -52,7 +53,20 @@ export function ContactForm({
     },
   });
   useEffect(() => {
-    const type = new URLSearchParams(window.location.search).get("type");
+    const params = new URLSearchParams(window.location.search);
+    const type = params.get("type");
+    const industry = params.get("industry");
+    const industries = [
+      ...businessDemos.map((demo) => demo.industryLabel),
+      ...plannedIndustries.map((item) => item.label),
+      "Other",
+    ];
+    if (industry && industries.includes(industry)) {
+      setValue(
+        "description",
+        `I would like a website for my ${industry} business.\n\nMy goals and requirements: `,
+      );
+    }
     if (projectTypes.includes(type as ContactValues["projectType"]))
       setValue("projectType", type as ContactValues["projectType"]);
   }, [setValue]);
