@@ -1,0 +1,70 @@
+import type { Architecture } from "@/types/content";
+export const heroArchitecture: Architecture = {
+  nodes: [
+    {
+      id: "user",
+      label: "Your customer",
+      kind: "client",
+      description: "A real person with something to get done.",
+      x: 50,
+      y: 9,
+    },
+    {
+      id: "website",
+      label: "Website / Product",
+      kind: "frontend",
+      description: "A clear, fast interface that turns intent into action.",
+      x: 50,
+      y: 30,
+    },
+    {
+      id: "api",
+      label: "Business API",
+      kind: "backend",
+      description: "Business logic, validation, and integrations.",
+      x: 50,
+      y: 52,
+    },
+    {
+      id: "data",
+      label: "Database",
+      kind: "database",
+      description: "Structured business data, ready when you need it.",
+      x: 24,
+      y: 73,
+    },
+    {
+      id: "automation",
+      label: "Automation",
+      kind: "external-service",
+      description: "Useful actions triggered without repetitive manual work.",
+      x: 76,
+      y: 73,
+    },
+    {
+      id: "dashboard",
+      label: "Dashboard",
+      kind: "cloud",
+      description:
+        "One place to understand activity and decide what happens next.",
+      x: 24,
+      y: 93,
+    },
+    {
+      id: "notification",
+      label: "Notification",
+      kind: "notification",
+      description: "The right update reaches the right person.",
+      x: 76,
+      y: 93,
+    },
+  ],
+  connections: [
+    { from: "user", to: "website" },
+    { from: "website", to: "api" },
+    { from: "api", to: "data" },
+    { from: "api", to: "automation" },
+    { from: "data", to: "dashboard" },
+    { from: "automation", to: "notification" },
+  ],
+};

@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# AJAY — Systems that convert
 
-## Getting Started
+A client-focused freelance portfolio for Ajay S, built with Next.js 16.3.5 App Router, React 19, TypeScript, Tailwind CSS, Framer Motion, Lucide, React Hook Form, and Zod.
 
-First, run the development server:
+The implementation includes eight public URLs: home, work, services, about, contact, and three dynamic concept studies. It includes responsive SVG architecture exploration, project filtering, a process timeline, expandable capabilities, persistent light/dark themes, accessible navigation, and a validated enquiry flow.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Local development
+
+```powershell
+npm.cmd install
+npm.cmd run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Validation
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```powershell
+npm.cmd run lint
+npm.cmd run typecheck
+npm.cmd run build
+npm.cmd run start -- --port 3001
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+In a second terminal, with a Playwright Chromium installation:
 
-## Learn More
+```powershell
+$env:TEST_BASE_URL = 'http://127.0.0.1:3001'
+npm.cmd test
+```
 
-To learn more about Next.js, take a look at the following resources:
+`PLAYWRIGHT_CHROMIUM_PATH` optionally selects an already-installed Chromium executable. The test configuration otherwise uses Playwright's managed browser. QA covers routes, metadata, 390/768/1440px layouts, keyboard focus, reduced motion, themes, filtering/empty states, form validation, honest email-draft behavior, server rejection paths, and WCAG AA checks with axe. Delivery unit tests mock the provider and send no email. Results and screenshots are gitignored.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The test baseline expects no configured live email provider and no public canonical origin. `docs/QA.md` records the actual verification results and limits of this handoff.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The direct-delivery UI test uses `TEST_DIRECT_BASE_URL` for a separate QA server with dummy mail settings; its endpoint is intercepted and sends no email. `scripts/audit-performance.mjs` runs mobile and desktop Lighthouse audits using `TEST_BASE_URL` and an optional `CHROME_PATH`.
 
-## Deploy on Vercel
+## Content and configuration
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `data/site.ts`: supplied identity, email, and public social profiles.
+- `data/projects.ts`: typed concept studies, architecture, and long-form sections.
+- `data/services.ts`, `data/skills.ts`, `data/process.ts`: service scopes, tool roles, and delivery process.
+- `app/globals.css`: design tokens, themes, typography, responsive shell, and hero.
+- `app/components.css`: section, project, case-study, and form styling.
+- `.env.example`: documented optional deployment values, without credentials.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Unknown project evidence, metrics, live/source links, resume, and booking details remain explicitly absent. No fake testimonials, client logos, or performance results are displayed. See `docs/CONTENT.md`.
+
+## Contact behavior
+
+With no server mail credentials, the form prepares a reviewable email brief for `ajaysettu1@gmail.com`. It explicitly says the message has not been sent. The visitor can open their email app, copy the brief, or download it.
+
+When `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` are configured, the form uses the server endpoint. Its successful response means the mail provider accepted the request; final inbox delivery still depends on the provider. A real delivery to Ajay's inbox has not been tested. `CONTACT_FROM_EMAIL` must use a provider-verified sender domain.
+
+## Deployment state
+
+This repository targets a standard Node-capable Next.js host such as Vercel. No deployment has been made. The native Next.js server output is not the Worker/static artifact expected by the available Sites host.
+
+`NEXT_PUBLIC_SITE_URL` controls canonical URLs, sitemap entries, and indexing. Without a real configured origin, the site stays `noindex` and emits no fabricated sitemap URLs. Font optimization downloads Geist at build time and self-hosts it at runtime; the production build therefore needs network access on a fresh machine.
+
+The contact API's in-process rate limiter is best-effort only. Shared edge rate limiting, trustworthy proxy/IP handling, mail-provider monitoring, and live delivery verification remain hosting concerns. Full implementation notes are in `docs/ARCHITECTURE.md`.
