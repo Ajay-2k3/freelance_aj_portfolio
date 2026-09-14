@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { SiteLoader } from "@/components/layout/site-loader";
 import { MotionProvider } from "@/components/animation/motion-provider";
 import { site } from "@/data/site";
 import { getSiteUrl, personSchema } from "@/lib/seo";
@@ -39,8 +40,12 @@ export default function RootLayout({
         {/* Runs before paint to avoid a theme flash. */}
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script src="/theme.js" />
+        {/* Starts before paint; its timeout also works without React. */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script src="/site-loader.js" />
       </head>
       <body>
+        <SiteLoader />
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>

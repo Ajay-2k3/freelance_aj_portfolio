@@ -2,7 +2,7 @@
 
 A client-focused freelance portfolio for Ajay S, built with Next.js 16.3.5 App Router, React 19, TypeScript, Tailwind CSS, Framer Motion, Lucide, React Hook Form, and Zod.
 
-The implementation includes eight public URLs: home, work, services, about, contact, and three dynamic concept studies. It includes responsive SVG architecture exploration, project filtering, a process timeline, expandable capabilities, persistent light/dark themes, accessible navigation, and a validated enquiry flow.
+The implementation includes thirteen public content URLs: home, work, services, about, contact, three concept studies, and five business website demos with live website links. It includes desktop and phone previews, a startup loader, responsive SVG architecture exploration, project filtering, a process timeline, expandable capabilities, persistent light/dark themes, accessible navigation, and a validated enquiry flow.
 
 ## Local development
 
@@ -37,12 +37,13 @@ The direct-delivery UI test uses `TEST_DIRECT_BASE_URL` for a separate QA server
 
 - `data/site.ts`: supplied identity, email, and public social profiles.
 - `data/projects.ts`: typed concept studies, architecture, and long-form sections.
+- `data/business-demos.ts`: five independent demo builds, owner-supplied live URLs, screenshot paths, and implementation limits.
 - `data/services.ts`, `data/skills.ts`, `data/process.ts`: service scopes, tool roles, and delivery process.
 - `app/globals.css`: design tokens, themes, typography, responsive shell, and hero.
 - `app/components.css`: section, project, case-study, and form styling.
 - `.env.example`: documented optional deployment values, without credentials.
 
-Unknown project evidence, metrics, live/source links, resume, and booking details remain explicitly absent. No fake testimonials, client logos, or performance results are displayed. See `docs/CONTENT.md`.
+Unknown project evidence, metrics, concept-study live/source links, resume, and booking details remain explicitly absent. Demo branding, offers and imagery are illustrative; they are not presented as client results. See `docs/CONTENT.md`.
 
 ## Contact behavior
 

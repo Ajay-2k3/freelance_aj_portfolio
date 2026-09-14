@@ -1,6 +1,8 @@
 export type IndustryIconName =
   | "tooth"
   | "dumbbell"
+  | "sparkles"
+  | "utensils"
   | "calendar"
   | "person"
   | "website"

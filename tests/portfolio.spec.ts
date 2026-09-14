@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { mkdir } from "node:fs/promises";
+import { businessDemos } from "../data/business-demos";
 const routes = [
   "/",
   "/work",
@@ -10,8 +11,7 @@ const routes = [
   "/work/clinic-growth-platform",
   "/work/thendral",
   "/work/stock-intelligence",
-  "/work/dental-clinic",
-  "/work/gym-fitness",
+  ...businessDemos.map((demo) => `/work/${demo.slug}`),
 ];
 
 test("every route renders, links resolve, and metadata is specific", async ({
@@ -23,6 +23,7 @@ test("every route renders, links resolve, and metadata is specific", async ({
   const destinations = new Set<string>();
   for (const route of routes) {
     const response = await page.goto(route);
+    await expect(page.locator(".site-loader")).toBeHidden();
     expect(response?.status()).toBe(200);
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page).toHaveTitle(/Ajay S/);
@@ -41,8 +42,8 @@ test("every route renders, links resolve, and metadata is specific", async ({
       ))
       destinations.add(href.split("#")[0]);
     if (route.startsWith("/work/")) {
-      const isDemo = ["/work/dental-clinic", "/work/gym-fitness"].includes(
-        route,
+      const isDemo = businessDemos.some(
+        (demo) => route === `/work/${demo.slug}`,
       );
       await expect(page.locator(".case-heading .concept-tag")).toContainText(
         isDemo ? "Demo Build" : "Concept study",
@@ -70,6 +71,7 @@ for (const width of [390, 768, 1440]) {
     await page.setViewportSize({ width, height: 960 });
     for (const route of routes) {
       await page.goto(route);
+      await expect(page.locator(".site-loader")).toBeHidden();
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.evaluate(() => document.fonts.ready);
       if (route === "/")
@@ -121,7 +123,9 @@ test("project categories separate website demos from system concepts", async ({
   await expect(
     page.getByRole("button", { name: "Business Websites", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator(".business-demo")).toHaveCount(2);
+  await expect(page.locator(".business-demo")).toHaveCount(
+    businessDemos.length,
+  );
   await expect(page.locator(".project-panel")).toHaveCount(0);
   await page.getByRole("button", { name: "AI Projects", exact: true }).click();
   await expect(page.locator(".project-panel")).toHaveCount(1);
@@ -130,7 +134,9 @@ test("project categories separate website demos from system concepts", async ({
     "Stock Intelligence",
   );
   await page.getByRole("button", { name: "All", exact: true }).click();
-  await expect(page.locator(".business-demo")).toHaveCount(2);
+  await expect(page.locator(".business-demo")).toHaveCount(
+    businessDemos.length,
+  );
   await expect(page.locator(".project-panel")).toHaveCount(3);
 });
 
@@ -290,10 +296,10 @@ for (const theme of ["light", "dark"] as const) {
       "/about",
       "/contact",
       "/work/clinic-growth-platform",
-      "/work/dental-clinic",
-      "/work/gym-fitness",
+      ...businessDemos.map((demo) => `/work/${demo.slug}`),
     ]) {
       await page.goto(route);
+      await expect(page.locator(".site-loader")).toBeHidden();
       const results = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
         .analyze();

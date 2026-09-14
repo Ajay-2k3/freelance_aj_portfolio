@@ -44,7 +44,6 @@ Every public page has a unique title, description, Open Graph fields, and a summ
 
 This is a standard Node-capable Next.js deployment. It has not been converted to a Cloudflare Worker or a static export. The available Sites hosting contract accepts Worker/static artifacts, not the native `.next` server build. Changing frameworks or dropping the contact route solely for that host would change the requested architecture.
 
-
 ## Industry demo extension
 
 `types/business-demo.ts` and `data/business-demos.ts` define actual demo content separately from hypothetical system concepts. `data/work.ts` combines navigation entries and filter definitions. The existing `/work/[slug]` dispatcher generates both record types; demo pages contain fourteen sections, while the existing system studies keep their eighteen-section structure. Unknown slugs remain 404s.
@@ -54,3 +53,11 @@ This is a standard Node-capable Next.js deployment. It has not been converted to
 Preview controls are native buttons with pressed states; phone previews are the mobile default. Desktop layouts show a browser with an overlapping phone and alternate the content column. Hover effects use small translations and stop under reduced motion. Dental journeys use stepped paths and rectangular icons; fitness journeys use dashed paths and circular nodes. Motion only runs in view and includes pause controls.
 
 `useMotionPreference` uses `useSyncExternalStore` to avoid server/client reduced-motion markup mismatches and react to preference changes. The new journeys and shared reading-progress component use it. This was needed because the installed Motion hook retains its initial preference value.
+
+## Live demo catalogue and startup loader - 2026-09-14
+
+Five business demo records supply live links, screenshots, case studies, service examples and work filters. Industry options are deduplicated by `industryId`; the fitness selection offers separate Forge and Ironpulse builds. External demo actions open in a new tab with `noopener noreferrer`, including a primary action at the top of each case study.
+
+`public/site-loader.js` enables the loader before paint and schedules a four-second fail-open timeout. `SiteLoader` in the persistent root layout releases it after application hydration, window load, font readiness and a short 450ms minimum display. The timeout remains independent of React. It is an indeterminate loader, not a fabricated percentage. CSS uses existing light/dark tokens and disables motion under reduced-motion preferences.
+
+While loading, underlying content is hidden from view and keyboard focus. Content retains its server-rendered layout; the overlay causes no layout shift. Without JavaScript, or if the bootstrap itself fails, the loader stays hidden and content is available. The root layout persists during client-side navigation, so internal route changes do not restart the opening loader.

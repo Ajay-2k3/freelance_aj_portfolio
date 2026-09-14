@@ -84,7 +84,7 @@ export function WebsitePreview({
             className="preview-open"
             href={demo.liveUrl || `/work/${demo.slug}#demo`}
             target={demo.liveUrl ? "_blank" : undefined}
-            rel={demo.liveUrl ? "noreferrer" : undefined}
+            rel={demo.liveUrl ? "noopener noreferrer" : undefined}
             aria-label={`${demo.liveUrl ? "Open live website" : "View website demo"}: ${demo.title}`}
           >
             {frames}

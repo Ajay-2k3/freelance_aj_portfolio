@@ -71,9 +71,9 @@ export function DemoPanel({
               className="button primary"
               href={demo.liveUrl || `/work/${demo.slug}#demo`}
               target={demo.liveUrl ? "_blank" : undefined}
-              rel={demo.liveUrl ? "noreferrer" : undefined}
+              rel={demo.liveUrl ? "noopener noreferrer" : undefined}
             >
-              View Demo <ArrowUpRight size={16} />
+              View Demo Website <ArrowUpRight size={16} />
             </Link>
             <Link className="text-link" href={`/work/${demo.slug}`}>
               Explore Case Study <ArrowRight size={16} />

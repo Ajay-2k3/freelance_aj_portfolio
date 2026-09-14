@@ -72,7 +72,6 @@ The reproducible audit script is `scripts/audit-performance.mjs`. It accepts `TE
 
 Implementation and local verification are complete. Production publication is not complete.
 
-
 ## Typography and scroll update - 2026-09-13
 
 Added staggered word reveals to the hero, shared page intros, home section headings, and contact CTA. Project interface previews move within stationary frames as visitors scroll. The process line fills vertically below 480px and horizontally above 900px; the intermediate tablet grid retains its static layout.
@@ -88,7 +87,6 @@ Final production verification:
 An initial development preview used fallback fonts and blocked development resources. Final evidence uses the production build. The first mobile motion test incorrectly waited for an offscreen diagram; it now scrolls the diagram into view before waiting for hydration. No application fix was needed for that test setup issue.
 
 Lighthouse scores above are historical and were not remeasured for this update. Physical devices and browsers other than Chromium remain untested. No deployment was performed.
-
 
 ## Industry website demo showcase - 2026-09-13
 
@@ -109,3 +107,22 @@ The first iteration exposed a reduced-motion hydration mismatch and a Motion hoo
 Screenshots are lazy-loaded local images with explicit dimensions and responsive sizes. No new dependency or live-site iframe was added. Lighthouse has not been rerun for this extension; earlier scores remain historical. Physical devices, Firefox, Safari, and screen-reader interaction remain untested.
 
 Public demo URLs are unconfigured, so demo actions open the local case-study preview. The supplied SmileCare GitHub URL is linked. Source-demo limitations and capture provenance are recorded in `docs/CONTENT.md`. No source demo, database, mail provider, or public deployment was modified.
+
+## Five live demos and startup loader - 2026-09-14
+
+The catalogue now includes SmileCare, Forge Fitness, Lumina Beauty Studio, Premium Plate Design and Ironpulse Prime, with five owner-supplied live website URLs. Lumina's duplicate URL was included once. Three new case studies and nine live-site screenshots were added. Each case study exposes its live website action near the top; fitness visitors can choose between the two gym builds.
+
+Verification against the production build on `http://127.0.0.1:3100`:
+
+- Production build, ESLint, standalone TypeScript, Prettier and Git whitespace checks passed. The first build attempt was blocked from fetching the configured Google fonts; the permitted network retry passed.
+- The full suite passed 25 tests, with one direct-mail UI test skipped because its isolated mail-configured server was absent. The existing provider-boundary test still passed without sending email.
+- After adding rendered-image coverage, all nine focused demo and loader checks passed. This adds one distinct passing test to the full run: every visible phone and desktop preview must decode, across all five demos.
+- All thirteen content routes passed at 390px, 768px and 1440px without horizontal overflow. Internal links, metadata, missing-route 404s, category filters, industry selection, mobile navigation, theme behavior and existing motion checks passed.
+- Axe WCAG A/AA scans passed in both light and dark themes on home, work, services, about, contact, the clinic system concept and all five business demo studies.
+- Loader tests confirmed that content stays hidden while application scripts are held, appears after they arrive, remains accessible without JavaScript, and is revealed by the four-second fallback when application scripts fail. Reduced-motion disables the loader animation; internal navigation retains the released state.
+- All five external homepages returned 200 and rendered in Chromium. No external form was submitted. Real source/demo limitations are recorded in `docs/CONTENT.md`.
+- Visually inspected the loader, new desktop panels and the loaded phone previews. Images, links and content remained within the mobile viewport. Captures are in gitignored `qa-artifacts/`.
+
+Visual QA found that the local server had stalled WebP optimization requests while the JPEG endpoint still responded. Restarting the production server cleared the stall. All three new phone previews then loaded, and the added test passed for all five demos at desktop and phone sizes. No image optimizer implementation was changed.
+
+No portfolio deployment or real delivery test was performed. External demo forms remain simulations where documented. Chromium was tested; physical devices, Safari, Firefox and interactive screen-reader use were not tested. Earlier Lighthouse scores were not remeasured.

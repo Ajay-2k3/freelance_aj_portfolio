@@ -2,7 +2,11 @@
 import { useId, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { businessDemos, plannedIndustries } from "@/data/business-demos";
+import {
+  businessDemos,
+  businessIndustries,
+  plannedIndustries,
+} from "@/data/business-demos";
 import { WebsitePreview } from "./website-preview";
 import { IndustryIcon } from "./industry-icon";
 
@@ -11,9 +15,14 @@ export function IndustrySelector() {
     businessDemos[0]?.industryId || "other",
   );
   const id = useId();
-  const active = businessDemos.find((demo) => demo.industryId === selected);
+  const [selectedDemo, setSelectedDemo] = useState("");
+  const available = businessDemos.filter(
+    (demo) => demo.industryId === selected,
+  );
+  const active =
+    available.find((demo) => demo.slug === selectedDemo) || available[0];
   const options = [
-    ...businessDemos.map((demo) => ({
+    ...businessIndustries.map((demo) => ({
       id: demo.industryId,
       label: demo.shortTitle,
     })),
@@ -66,6 +75,24 @@ export function IndustrySelector() {
               <IndustryIcon name={active.icon} size={36} />
               <span className="concept-tag">Demo Build</span>
               <h3>{active.title}</h3>
+              {available.length > 1 && (
+                <div
+                  className="industry-options"
+                  role="group"
+                  aria-label="Choose a demo for this industry"
+                >
+                  {available.map((demo) => (
+                    <button
+                      type="button"
+                      key={demo.slug}
+                      aria-pressed={active.slug === demo.slug}
+                      onClick={() => setSelectedDemo(demo.slug)}
+                    >
+                      {demo.shortTitle}
+                    </button>
+                  ))}
+                </div>
+              )}
               <p>Designed around:</p>
               <ul>
                 {active.designedAround.map((item) => (
@@ -75,6 +102,8 @@ export function IndustrySelector() {
               <Link
                 className="text-link"
                 href={active.liveUrl || `/work/${active.slug}#demo`}
+                target={active.liveUrl ? "_blank" : undefined}
+                rel={active.liveUrl ? "noopener noreferrer" : undefined}
               >
                 View {active.shortTitle} Demo <ArrowUpRight size={17} />
               </Link>

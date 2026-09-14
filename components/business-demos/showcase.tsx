@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import {
   businessDemos,
+  businessIndustries,
   plannedIndustries,
   websiteDemosHref,
 } from "@/data/business-demos";
@@ -61,18 +62,25 @@ export function IndustryGrid() {
       <p className="eyebrow">A DIFFERENT BUSINESS / A DIFFERENT EXPERIENCE</p>
       <h2 id="industry-grid-title">Built for Different Industries</h2>
       <div className="industry-grid">
-        {businessDemos.map((demo) => (
+        {businessIndustries.map((demo) => (
           <article key={demo.slug}>
             <IndustryIcon name={demo.icon} size={32} />
             <span className="concept-tag">Demo Available</span>
             <h3>{demo.industryLabel}</h3>
             <p>{demo.designedAround.slice(0, 4).join(" · ")}</p>
-            <Link
-              className="text-link"
-              href={demo.liveUrl || `/work/${demo.slug}#demo`}
-            >
-              View Demo <ArrowRight size={16} />
-            </Link>
+            {businessDemos
+              .filter((item) => item.industryId === demo.industryId)
+              .map((item) => (
+                <Link
+                  key={item.slug}
+                  className="text-link"
+                  href={item.liveUrl || `/work/${item.slug}#demo`}
+                  target={item.liveUrl ? "_blank" : undefined}
+                  rel={item.liveUrl ? "noopener noreferrer" : undefined}
+                >
+                  View {item.shortTitle} Demo <ArrowRight size={16} />
+                </Link>
+              ))}
           </article>
         ))}
       </div>

@@ -177,7 +177,7 @@ export function DemoCaseStudy({ demo }: { demo: BusinessDemo }) {
             className="button primary"
             href={demo.liveUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             Open Live Demo <ArrowUpRight size={17} />
           </a>
@@ -232,6 +232,21 @@ export function DemoCaseStudy({ demo }: { demo: BusinessDemo }) {
           results claimed
         </p>
         <p className="case-demo-goal">{demo.businessGoal}</p>
+        {demo.liveUrl && (
+          <div className="button-group">
+            <a
+              className="button primary"
+              href={demo.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Demo Website <ArrowUpRight size={17} />
+            </a>
+            <a className="text-link" href="#industry">
+              Explore the build <ArrowRight size={16} />
+            </a>
+          </div>
+        )}
         <WebsitePreview demo={demo} link={false} />
       </header>
       <div className="case-body shell">
