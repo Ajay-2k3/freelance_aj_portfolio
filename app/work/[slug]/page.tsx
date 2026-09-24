@@ -10,6 +10,15 @@ import { ReadingProgress } from "@/components/projects/reading-progress";
 import { ContactCTA } from "@/components/sections/contact-cta";
 import { getProject } from "@/data/projects";
 import { pageMetadata } from "@/lib/seo";
+import {
+  RoleEcosystemCards,
+  SystemArchitectureFlow,
+  KeyResultsMetrics,
+  TechStackGrid,
+  EngineeringPillars,
+  ProjectVisualShowcase,
+} from "@/components/projects/hyperlocal-case-elements";
+
 export const dynamicParams = false;
 export function generateStaticParams() {
   return workEntries.map((project) => ({ slug: project.slug }));
@@ -28,13 +37,19 @@ export async function generateMetadata({
       `/work/${slug}`,
     );
   const project = getProject(slug);
-  return project
-    ? pageMetadata(
-        `${project.title} — Concept Study`,
-        `${project.summary} ${project.disclosure}`,
-        `/work/${slug}`,
-      )
-    : { title: "Study not found" };
+  if (!project) return { title: "Study not found" };
+  if (project.slug === "hyperlocal-commerce") {
+    return pageMetadata(
+      "Hyperlocal Multi-Vendor Commerce & On-Demand Dispatch Platform | AJ.DEV",
+      "Full-stack hyperlocal marketplace and on-demand logistics platform built with Next.js 16, TypeScript, Supabase, PostgreSQL, Razorpay and role-based access control.",
+      `/work/${slug}`,
+    );
+  }
+  return pageMetadata(
+    `${project.title} — Concept Study`,
+    `${project.summary} ${project.disclosure}`,
+    `/work/${slug}`,
+  );
 }
 function sectionId(title: string) {
   return title
@@ -58,6 +73,8 @@ export default async function ProjectPage({
     ...project.sections.slice(5),
   ];
   const next = getNextWork(slug);
+  const isHyperlocal = project.slug === "hyperlocal-commerce";
+
   return (
     <>
       <ReadingProgress />
@@ -68,7 +85,7 @@ export default async function ProjectPage({
         <div className="case-heading">
           <div>
             <p className="eyebrow">{project.category}</p>
-            <h1>{project.title}</h1>
+            <h1>{project.heroHeadline || project.title}</h1>
             <p>{project.summary}</p>
           </div>
           <span className="concept-tag">{project.status}</span>
@@ -76,17 +93,31 @@ export default async function ProjectPage({
         <p className="disclosure">{project.disclosure}</p>
         <div className="case-metadata">
           <div>
-            <span className="eyebrow">Project type</span>
-            <span>Independent concept study</span>
+            <span className="eyebrow">
+              {project.role ? "Role" : "Project type"}
+            </span>
+            <span>{project.role || "Independent concept study"}</span>
           </div>
           <div>
-            <span className="eyebrow">Focus</span>
-            <span>{project.capabilities.join(" / ")}</span>
+            <span className="eyebrow">
+              {project.timeline ? "Timeline" : "Focus"}
+            </span>
+            <span>{project.timeline || project.capabilities.join(" / ")}</span>
           </div>
           <div>
-            <span className="eyebrow">Proposed stack</span>
-            <span>{project.stack.join(" · ")}</span>
+            <span className="eyebrow">Stack</span>
+            <span>
+              {isHyperlocal
+                ? "Next.js 16 · TypeScript · Supabase · PostgreSQL · Razorpay"
+                : project.stack.join(" · ")}
+            </span>
           </div>
+          {project.scope && (
+            <div>
+              <span className="eyebrow">Scope</span>
+              <span>{project.scope}</span>
+            </div>
+          )}
         </div>
         <ProjectVisual kind={project.visual} />
       </header>
@@ -125,20 +156,65 @@ export default async function ProjectPage({
               {section.title === "System architecture" ? (
                 <>
                   <p>
-                    A proposed flow, with each component’s responsibility kept
-                    explicit. Focus or select a node to inspect its role.
+                    {isHyperlocal
+                      ? "Dual-pipeline dispatch and platform governance architecture connecting consumers, merchants, logistics couriers, and administrators over a unified multi-tenant database core. Select or focus a node in the interactive topology to inspect its operational role."
+                      : "A proposed flow, with each component’s responsibility kept explicit. Focus or select a node to inspect its role."}
                   </p>
                   <ArchitectureDiagram {...project.architecture} />
+                  {isHyperlocal && <SystemArchitectureFlow />}
                 </>
               ) : (
                 <>
-                  <p>{section.body}</p>
+                  {section.body && <p>{section.body}</p>}
                   {section.points && (
                     <ul>
                       {section.points.map((point) => (
                         <li key={point}>{point}</li>
                       ))}
                     </ul>
+                  )}
+                  {section.subsections && (
+                    <div
+                      className="case-subsections"
+                      style={{ marginTop: "24px" }}
+                    >
+                      {section.subsections.map((sub) => (
+                        <div key={sub.title} style={{ marginBottom: "20px" }}>
+                          <h3
+                            style={{ fontSize: "1.1rem", marginBottom: "8px" }}
+                          >
+                            {sub.title}
+                          </h3>
+                          {sub.body && <p>{sub.body}</p>}
+                          {sub.points && (
+                            <ul>
+                              {sub.points.map((pt) => (
+                                <li key={pt}>{pt}</li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  {isHyperlocal && section.title === "Overview" && (
+                    <ProjectVisualShowcase />
+                  )}
+                  {isHyperlocal &&
+                    section.title ===
+                      "One Platform, Four Operational Roles" && (
+                      <RoleEcosystemCards />
+                    )}
+                  {isHyperlocal &&
+                    section.title === "Engineering Behind the System" && (
+                      <EngineeringPillars />
+                    )}
+                  {isHyperlocal &&
+                    section.title === "Tech Stack Presentation" && (
+                      <TechStackGrid />
+                    )}
+                  {isHyperlocal && section.title === "Key Results" && (
+                    <KeyResultsMetrics />
                   )}
                 </>
               )}
@@ -153,8 +229,9 @@ export default async function ProjectPage({
               </a>
             ) : (
               <p>
-                A live application has not been provided. The interface above is
-                a synthetic concept preview.
+                {isHyperlocal
+                  ? "Prepared as an investor demonstration and pilot merchant MVP. Live merchant deployments are scoped per regional cluster."
+                  : "A live application has not been provided. The interface above is a synthetic concept preview."}
               </p>
             )}
           </section>
@@ -167,8 +244,9 @@ export default async function ProjectPage({
               </a>
             ) : (
               <p>
-                A verified source repository for this study has not been
-                published here.
+                {isHyperlocal
+                  ? "Private domain repository with documented contracts, unit test suites, and Supabase migrations available for client review upon request."
+                  : "A verified source repository for this study has not been published here."}
               </p>
             )}
           </section>

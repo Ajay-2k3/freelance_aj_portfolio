@@ -9,7 +9,7 @@ const routes = [
   "/about",
   "/contact",
   "/work/clinic-growth-platform",
-  "/work/thendral",
+  "/work/hyperlocal-commerce",
   "/work/stock-intelligence",
   ...businessDemos.map((demo) => `/work/${demo.slug}`),
 ];
@@ -46,7 +46,7 @@ test("every route renders, links resolve, and metadata is specific", async ({
         (demo) => route === `/work/${demo.slug}`,
       );
       await expect(page.locator(".case-heading .concept-tag")).toContainText(
-        isDemo ? "Demo Build" : "Concept study",
+        isDemo ? "Demo Build" : /Concept study|Production-Ready MVP/,
       );
       await expect(page.locator(".case-article>section")).toHaveCount(
         isDemo ? 14 : 18,

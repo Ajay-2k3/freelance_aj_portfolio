@@ -6,14 +6,16 @@ import {
   LayoutDashboard,
   ListTodo,
   Plus,
-  Search,
   Settings2,
+  ShoppingBag,
   SlidersHorizontal,
 } from "lucide-react";
 import { ScrollSurface } from "@/components/animation/scroll-surface";
 import type { Project } from "@/types/content";
 
 export function ProjectVisual({ kind }: { kind: Project["visual"] }) {
+  const isHyperlocal =
+    kind === "hyperlocal" || (kind as string) === "operations";
   return (
     <div
       className={`project-visual visual-${kind}`}
@@ -21,8 +23,8 @@ export function ProjectVisual({ kind }: { kind: Project["visual"] }) {
       aria-label={
         kind === "clinic"
           ? "Concept interface: clinic enquiry queue and appointment form, with synthetic entries."
-          : kind === "operations"
-            ? "Concept interface: Thendral maintenance task board, with synthetic work orders."
+          : isHyperlocal
+            ? "Interface composition: Hyperlocal multi-vendor commerce and on-demand dispatch platform."
             : "Concept interface: stock research dashboard with an illustrative chart, not live market data."
       }
     >
@@ -38,8 +40,8 @@ export function ProjectVisual({ kind }: { kind: Project["visual"] }) {
             <span>
               {kind === "clinic"
                 ? "clinic / workspace"
-                : kind === "operations"
-                  ? "thendral / operations"
+                : isHyperlocal
+                  ? "flowerly / hyperlocal-dispatch"
                   : "intelligence / research"}
             </span>
             <SlidersHorizontal size={12} />
@@ -49,8 +51,8 @@ export function ProjectVisual({ kind }: { kind: Project["visual"] }) {
               <span className="product-symbol">
                 {kind === "clinic" ? (
                   <Plus />
-                ) : kind === "operations" ? (
-                  <Activity />
+                ) : isHyperlocal ? (
+                  <ShoppingBag size={18} />
                 ) : (
                   <Activity />
                 )}
@@ -113,47 +115,85 @@ export function ProjectVisual({ kind }: { kind: Project["visual"] }) {
                     Synthetic entries · illustrative interface
                   </span>
                 </>
-              ) : kind === "operations" ? (
+              ) : isHyperlocal ? (
                 <>
                   <div className="product-title">
                     <div>
-                      <small>FIELD OPERATIONS</small>
-                      <strong>Clarity from report to resolution.</strong>
+                      <small>HYPERLOCAL DISPATCH PLATFORM</small>
+                      <strong>High-frequency multi-vendor commerce.</strong>
                     </div>
-                    <Search size={16} />
+                    <span className="mini-tag">Next.js 16 · Turbopack</span>
+                  </div>
+                  <div className="clinic-flow">
+                    <span>
+                      <Circle size={12} /> Consumer
+                    </span>
+                    <ArrowRight size={13} />
+                    <span>
+                      <Circle size={12} /> Merchant
+                    </span>
+                    <ArrowRight size={13} />
+                    <span>
+                      <Circle size={12} /> Fleet Agent
+                    </span>
+                    <ArrowRight size={13} />
+                    <span>
+                      <Check size={12} /> Admin
+                    </span>
                   </div>
                   <div className="kanban-preview">
-                    {["Reported", "Assigned", "In progress"].map((stage, i) => (
-                      <div key={stage}>
-                        <span className="kanban-heading">
-                          <i />
-                          {stage}
-                        </span>
-                        <div className="task-preview">
-                          <small>DEMO WORK ORDER</small>
-                          <strong>
-                            {
-                              [
-                                "Lamp inspection",
-                                "Circuit check",
-                                "Fixture repair",
-                              ][i]
-                            }
-                          </strong>
-                          <span className="skeleton-line" />
-                          <span className="skeleton-line short" />
-                          <div>
-                            <span className="mini-tag">
-                              Zone {String.fromCharCode(65 + i)}
-                            </span>
-                            <span className="avatar-placeholder">{i + 1}</span>
-                          </div>
+                    <div>
+                      <span className="kanban-heading">
+                        <i />
+                        Marketplace
+                      </span>
+                      <div className="task-preview">
+                        <small>FLOWERLY CHENNAI</small>
+                        <strong>Jasmine & Florals</strong>
+                        <span className="skeleton-line" />
+                        <span className="skeleton-line short" />
+                        <div>
+                          <span className="mini-tag">ETA 20–35m</span>
+                          <span className="avatar-placeholder">8+</span>
                         </div>
                       </div>
-                    ))}
+                    </div>
+                    <div>
+                      <span className="kanban-heading">
+                        <i />
+                        Dispatch Engine
+                      </span>
+                      <div className="task-preview">
+                        <small>ACTIVE QUEUE #FL-842</small>
+                        <strong>Agent En Route</strong>
+                        <span className="skeleton-line" />
+                        <span className="skeleton-line short" />
+                        <div>
+                          <span className="mini-tag">Fleet #04</span>
+                          <span className="avatar-placeholder">LIVE</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div>
+                      <span className="kanban-heading">
+                        <i />
+                        Edge RBAC & RLS
+                      </span>
+                      <div className="task-preview">
+                        <small>SECURITY CORE</small>
+                        <strong>PostgreSQL RLS</strong>
+                        <span className="skeleton-line" />
+                        <span className="skeleton-line short" />
+                        <div>
+                          <span className="mini-tag">Sub-100ms</span>
+                          <span className="avatar-placeholder">JWT</span>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                   <span className="preview-note">
-                    Synthetic work orders · illustrative interface
+                    Multi-role system · Edge SSR cookies · Supabase PostgreSQL
+                    RLS
                   </span>
                 </>
               ) : (
@@ -201,11 +241,11 @@ export function ProjectVisual({ kind }: { kind: Project["visual"] }) {
         <span>
           {kind === "clinic"
             ? "01 / ENQUIRY → FOLLOW-UP"
-            : kind === "operations"
-              ? "02 / REPORT → RESOLUTION"
+            : isHyperlocal
+              ? "02 / COMMERCE → ON-DEMAND DISPATCH"
               : "03 / DATA → UNDERSTANDING"}
         </span>
-        <span>CONCEPT PREVIEW</span>
+        <span>{isHyperlocal ? "PRODUCTION MVP" : "CONCEPT PREVIEW"}</span>
       </div>
     </div>
   );

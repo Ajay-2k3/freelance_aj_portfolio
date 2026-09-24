@@ -39,7 +39,7 @@ export const services = [
     ],
     deliverables:
       "A scoped application across frontend, backend, and data, with documentation and a release checklist.",
-    project: "thendral",
+    project: "hyperlocal-commerce",
     type: "Full-Stack Application",
     outcome: "Make day-to-day operations easier to manage.",
   },
